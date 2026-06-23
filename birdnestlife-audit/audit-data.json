@@ -1,0 +1,376 @@
+{
+  "domain": "birdnestlife.com",
+  "audit_date": "2026-06-23",
+  "auditor": "Claude SEO v2.2.0",
+  "summary": {
+    "health_score": 32,
+    "business_type": "PropTech / Short-Term Rental Platform (Hospitality)",
+    "sub_type": "Vacation Rental + Co-Living + Serviced Apartments",
+    "market": "Egypt (Cairo + North Coast Sahel)",
+    "expansion_target": ["Athens", "Dubai", "Riyadh"],
+    "properties_count": "450+",
+    "top_findings": [
+      "Admin portal indexed by Google (internal-env-prod-private-url.birdnestlife.com)",
+      "robots.txt and sitemap.xml return HTTP 403",
+      "UUID-based URL structure destroys keyword targeting",
+      "450+ property pages share one global meta description",
+      "Zero structured data on any property pages",
+      "No editorial content / blog for long-tail keyword capture"
+    ],
+    "quick_wins": [
+      "Block admin portal with X-Robots-Tag + GSC removal request (1-2 hours)",
+      "Fix robots.txt and sitemap.xml accessibility (2-4 hours)",
+      "Add canonical on /home pointing to / (1 hour)",
+      "Implement LodgingBusiness schema template on unit pages (3-5 days)",
+      "Create llms.txt for AI search optimization (2 hours)",
+      "Write unique meta description template and deploy (1-3 days)"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 38,
+      "weight": 0.22,
+      "what_works": [
+        "HTTPS active on main domain",
+        "Mobile app available (Google Play + App Store)",
+        "Partner portal on subdomain properly separated"
+      ],
+      "findings": [
+        {
+          "title": "Admin portal publicly indexed",
+          "severity": "Critical",
+          "description": "internal-env-prod-private-url.birdnestlife.com appears in Google SERPs with title 'BirdNest || Admin Portal'. Security risk + SEO contamination.",
+          "recommendation": "Add X-Robots-Tag: noindex to admin subdomain headers. Request URL removal in GSC. Implement IP allowlisting."
+        },
+        {
+          "title": "robots.txt returns HTTP 403",
+          "severity": "Critical",
+          "description": "Search engines cannot read crawl directives. No sitemap declaration. Admin portal not blocked.",
+          "recommendation": "Fix server config to serve robots.txt publicly. Add Disallow rules for /login, /register, /api. Add Sitemap declaration."
+        },
+        {
+          "title": "sitemap.xml returns HTTP 403",
+          "severity": "Critical",
+          "description": "With 450+ properties, absence of functional sitemap severely limits page discovery and indexation.",
+          "recommendation": "Generate sitemap index with sub-sitemaps for units, areas, and static pages. Fix 403. Submit to GSC."
+        },
+        {
+          "title": "UUID-based URL architecture",
+          "severity": "Critical",
+          "description": "Area pages use /area/[UUID], listing pages use /listing?a=[UUID], property pages use /property/[UUID]. Zero keyword value. Cannot rank for location-based queries.",
+          "recommendation": "Migrate to /stays/[city]/[area]/[property-slug] with 301 redirects from old URLs."
+        },
+        {
+          "title": "Duplicate homepage — / and /home",
+          "severity": "High",
+          "description": "Both birdnestlife.com/ and birdnestlife.com/home are indexed with different titles and no canonical relationship.",
+          "recommendation": "Add rel=canonical on /home pointing to /. Or 301 redirect /home to /."
+        },
+        {
+          "title": "Multiple URL patterns for same content type",
+          "severity": "High",
+          "description": "/unit/[ID] and /property/[UUID] both appear to be property detail pages, creating potential duplicate content.",
+          "recommendation": "Consolidate to one canonical URL pattern. Set 301 redirects for deprecated pattern."
+        },
+        {
+          "title": "tools.birdnest.com publicly indexed",
+          "severity": "Medium",
+          "description": "tools.birdnest.com (Build: 4.27.1) is publicly accessible and indexed. Evaluate if this should be restricted.",
+          "recommendation": "Assess whether tools subdomain should be public. If internal, add noindex headers."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 28,
+      "weight": 0.23,
+      "what_works": [
+        "Good press coverage across startup/Egypt tech media",
+        "Strong social media presence (35K Instagram followers)",
+        "Terms & Conditions page present"
+      ],
+      "findings": [
+        {
+          "title": "Zero editorial content / blog",
+          "severity": "Critical",
+          "description": "No blog, guides, or destination content. Massive organic keyword opportunity untapped: 'Sahel vacation rental', 'furnished apartments Cairo', 'Marassi chalet rental'.",
+          "recommendation": "Launch /blog section. Publish 10 destination/guide articles in month 2. Target 3-5 long-tail keywords per article."
+        },
+        {
+          "title": "Thin property page descriptions",
+          "severity": "High",
+          "description": "Property pages appear to have minimal descriptive content — name, amenities list, images. No neighbourhood context, no nearby landmarks, no 'why stay here' narrative.",
+          "recommendation": "Add 150-200 word area context + property narrative to every unit page. Include nearby landmarks and access information."
+        },
+        {
+          "title": "No E-E-A-T signals on website",
+          "severity": "High",
+          "description": "No team bios, no founder page, no press mentions on-site, no certifications. Google cannot assess Expertise or Authority from the website itself.",
+          "recommendation": "Add About page with team photos and bios. Add press mentions section. Link to funding announcement articles."
+        },
+        {
+          "title": "No Arabic language version",
+          "severity": "Medium",
+          "description": "Egyptian market is primarily Arabic-speaking. English-only site loses significant organic search share for Arabic queries.",
+          "recommendation": "Add Arabic version with hreflang ar-eg tags. Translate key pages: homepage, listings, area pages, property descriptions."
+        },
+        {
+          "title": "No guest review content on own site",
+          "severity": "Medium",
+          "description": "170+ Booking.com reviews (avg 9.0/10) exist but are not surfaced on BirdNest website. Missed trust signal.",
+          "recommendation": "Embed Booking.com review widgets or API on property pages. Use for aggregateRating schema."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 36,
+      "weight": 0.20,
+      "what_works": [
+        "Homepage title includes brand name",
+        "Consistent title tag suffix '| BirdNest' on most pages",
+        "About and Contact pages have descriptive titles"
+      ],
+      "findings": [
+        {
+          "title": "Sitewide duplicate meta description",
+          "severity": "Critical",
+          "description": "All 450+ pages share: 'Curated boutique hotels and holiday homes designed around wellness, art, and community'. Google ignores it; generates its own often poorly.",
+          "recommendation": "Implement template-based unique meta descriptions per property page using name, area, bedroom count, and key feature."
+        },
+        {
+          "title": "Homepage title missing primary keywords",
+          "severity": "High",
+          "description": "'BirdNest | Curated Nests for the Mindful Traveler.' contains no search keywords. Nobody searches 'curated nests mindful traveler'.",
+          "recommendation": "Change to: 'Vacation Rentals & Furnished Apartments in Cairo & Sahel | BirdNest'"
+        },
+        {
+          "title": "Thin title on /unit/5200",
+          "severity": "High",
+          "description": "Page title is literally 'Birdnestlife' — provides no context for Google or users. This is a critical on-page failure.",
+          "recommendation": "Audit all unit pages for missing/thin titles. Fix template to ensure every page gets the proper title."
+        },
+        {
+          "title": "Inconsistent title separator",
+          "severity": "Medium",
+          "description": "Homepage uses '|' separator while unit/area pages use '||'. Creates inconsistent brand presentation.",
+          "recommendation": "Standardize to single pipe '|' sitewide."
+        },
+        {
+          "title": "No breadcrumb navigation",
+          "severity": "Medium",
+          "description": "No breadcrumb trail visible on property pages. Critical for multi-level property/area navigation and internal linking.",
+          "recommendation": "Implement breadcrumb navigation: Home > Sahel > Marassi > [Property Name]. Add BreadcrumbList schema."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 8,
+      "weight": 0.10,
+      "what_works": [],
+      "findings": [
+        {
+          "title": "No schema markup on property pages",
+          "severity": "Critical",
+          "description": "None of the 450+ property pages have Apartment, LodgingBusiness, Hotel, or Offer schema. This is the single highest-ROI schema fix for a hospitality platform.",
+          "recommendation": "Implement Apartment + Offer + AggregateRating + BreadcrumbList schema on all unit pages."
+        },
+        {
+          "title": "No Organization schema on homepage",
+          "severity": "High",
+          "description": "Homepage lacks Organization schema, blocking Knowledge Panel eligibility and AI entity recognition.",
+          "recommendation": "Add Organization schema with name, logo, url, email, address, sameAs (social profiles)."
+        },
+        {
+          "title": "No WebSite schema with sitelinks searchbox",
+          "severity": "Medium",
+          "description": "Missing WebSite schema opportunity for sitelinks search box in branded SERP.",
+          "recommendation": "Add WebSite schema with potentialAction SearchAction targeting /listing."
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 52,
+      "weight": 0.10,
+      "what_works": [
+        "Modern tech stack (likely React/Next.js)",
+        "HTTPS with likely CDN delivery"
+      ],
+      "findings": [
+        {
+          "title": "LCP estimated Needs Improvement",
+          "severity": "High",
+          "description": "SPA with large hero property images likely causes LCP > 2.5s. PSI API rate-limited during audit — run at pagespeed.web.dev for actual field data.",
+          "recommendation": "Add fetchpriority='high' to LCP images. Use Next.js Image component with explicit dimensions and priority prop."
+        },
+        {
+          "title": "JavaScript-heavy SPA rendering delay",
+          "severity": "Medium",
+          "description": "Client-side rendering delays content visibility for both users and Googlebot.",
+          "recommendation": "Use Next.js SSG/SSR for property pages. Enable streaming with React Server Components."
+        },
+        {
+          "title": "Layout shift from dynamic content",
+          "severity": "Medium",
+          "description": "Dynamic price loading and image galleries likely cause CLS > 0.1.",
+          "recommendation": "Reserve explicit width/height for all images and dynamic containers. Skeleton-load price widgets."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness (GEO)",
+      "score": 12,
+      "weight": 0.10,
+      "what_works": [
+        "Press coverage on multiple startup news sites (AI can cite these)",
+        "Instagram presence with 35K followers provides social proof"
+      ],
+      "findings": [
+        {
+          "title": "No llms.txt file",
+          "severity": "High",
+          "description": "llms.txt missing at birdnestlife.com/llms.txt. AI crawlers (ChatGPT, Perplexity, Gemini) have no structured guidance on what to cite.",
+          "recommendation": "Create llms.txt with company description, key pages, app download links, and service areas."
+        },
+        {
+          "title": "Brand entity fragmentation",
+          "severity": "High",
+          "description": "Brand name inconsistent across web: 'BirdNest', 'BIRD NEST', 'Bird Nest', 'birdnest.life', 'birdnestlife.com'. AI cannot consolidate into single entity.",
+          "recommendation": "Standardize to 'BirdNest' everywhere. Update all OTA listings, social profiles, and schema sameAs."
+        },
+        {
+          "title": "No Wikipedia/Wikidata entity",
+          "severity": "Medium",
+          "description": "No Wikipedia page or Wikidata entry for BirdNest. Limits Knowledge Panel and AI citation confidence.",
+          "recommendation": "Create Wikidata entity with founding date, founders, headquarters, funding. (Wikipedia requires notable coverage — funding articles qualify.)"
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 45,
+      "weight": 0.05,
+      "what_works": [
+        "Property listings appear to include multiple photos",
+        "Visual content strategy evident on Instagram (35K followers)"
+      ],
+      "findings": [
+        {
+          "title": "Non-descriptive image filenames",
+          "severity": "Medium",
+          "description": "Property images likely use UUID or numeric filenames (common in SPA backends). No keyword value for image search.",
+          "recommendation": "Rename to: [area]-[property-type]-[feature].webp e.g. marassi-marina-2br-chalet-pool-view.webp"
+        },
+        {
+          "title": "Missing alt text likely",
+          "severity": "Medium",
+          "description": "SPA-generated property grids commonly omit or auto-generate empty alt text. Accessibility and image SEO both suffer.",
+          "recommendation": "Add descriptive alt text: 'View of 2-bedroom chalet living room at Marassi Marina, North Coast Egypt'."
+        },
+        {
+          "title": "WebP format adoption unknown",
+          "severity": "Low",
+          "description": "WebP delivery status unverifiable due to proxy block. Ensure all property images serve WebP with JPEG fallback.",
+          "recommendation": "Audit via PageSpeed Insights. Enable Next.js automatic WebP conversion if using next/image."
+        }
+      ]
+    },
+    {
+      "name": "Local SEO",
+      "score": 45,
+      "weight": 0.05,
+      "what_works": [
+        "Listed on Booking.com (8.9-9.0/10, 170+ reviews)",
+        "Listed on TripAdvisor across multiple properties",
+        "Listed on Property Finder Egypt (45 properties)",
+        "Facebook page with reviews"
+      ],
+      "findings": [
+        {
+          "title": "No phone number or address on website",
+          "severity": "High",
+          "description": "Main website has no visible phone number or physical address. Critical NAP (Name, Address, Phone) gap for local SEO.",
+          "recommendation": "Add phone and Cairo office address to footer and /contact-us. Match exactly with OTA listings."
+        },
+        {
+          "title": "Unaddressed negative TripAdvisor reviews",
+          "severity": "Medium",
+          "description": "TripAdvisor shows some very negative reviews (cleanliness, cockroaches). No public management responses visible.",
+          "recommendation": "Implement 24-hour review response policy. Publicly acknowledge issues and state corrective actions."
+        },
+        {
+          "title": "Google Business Profile status unknown",
+          "severity": "Medium",
+          "description": "No evidence of optimized GBP profiles linked from website. Multi-location properties each need individual GBP listings.",
+          "recommendation": "Claim/create GBP for each major property or location cluster. Link website to each GBP."
+        },
+        {
+          "title": "Facebook review count critically low",
+          "severity": "Medium",
+          "description": "Only 38 Facebook reviews despite hundreds of guest stays. Missed review acquisition opportunity.",
+          "recommendation": "Add Facebook review request to post-stay email sequence."
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Week 1",
+        "items": [
+          "Block admin portal from Google index (X-Robots-Tag + GSC removal)",
+          "Fix robots.txt to return 200 with proper rules",
+          "Fix sitemap.xml to return 200 and submit to GSC",
+          "Add canonical on /home pointing to /",
+          "Deploy unique meta description template for all property pages"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 2-4",
+        "items": [
+          "Implement LodgingBusiness/Apartment schema on all unit pages",
+          "Add Organization schema to homepage",
+          "Add BreadcrumbList schema to unit and area pages",
+          "Fix title tags: homepage keyword-first, unit pages with location",
+          "Standardize brand name to 'BirdNest' across all platforms",
+          "Create llms.txt file",
+          "Add phone number and address to website footer",
+          "Start URL architecture refactor project planning"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Month 2",
+        "items": [
+          "Launch blog with 10 destination/guide articles",
+          "Build programmatic location x type landing pages (30-50 pages)",
+          "Complete URL architecture migration with 301 redirects",
+          "Add press coverage section to homepage",
+          "Embed Booking.com reviews on property pages",
+          "Add team/founder section to About page"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "Weekly GSC coverage and performance report review",
+          "Monthly PageSpeed Insights run and CWV improvement",
+          "Monthly keyword rank tracking for priority terms",
+          "Respond to all new TripAdvisor/Google reviews within 24h",
+          "Quarterly SEO drift comparison against baseline",
+          "Arabic language version planning and launch (month 3)"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}

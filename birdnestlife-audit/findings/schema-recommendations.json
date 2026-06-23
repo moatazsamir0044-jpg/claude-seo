@@ -1,0 +1,103 @@
+{
+  "unit_page_schema": {
+    "type": "Apartment",
+    "example_url": "https://birdnestlife.com/unit/5061",
+    "template": {
+      "@context": "https://schema.org",
+      "@type": "Apartment",
+      "name": "{{property.name}}",
+      "description": "{{property.description}}",
+      "url": "https://birdnestlife.com/unit/{{property.id}}",
+      "image": ["{{property.images}}"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "{{property.area}}",
+        "addressRegion": "{{property.region}}",
+        "addressCountry": "EG"
+      },
+      "numberOfRooms": "{{property.bedrooms}}",
+      "floorSize": {
+        "@type": "QuantitativeValue",
+        "value": "{{property.sqm}}",
+        "unitCode": "MTK"
+      },
+      "amenityFeature": [
+        {"@type": "LocationFeatureSpecification", "name": "WiFi", "value": true},
+        {"@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true},
+        {"@type": "LocationFeatureSpecification", "name": "Fully equipped kitchen", "value": true},
+        {"@type": "LocationFeatureSpecification", "name": "Smart lock", "value": true}
+      ],
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EGP",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BirdNest"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "{{property.rating}}",
+        "reviewCount": "{{property.reviewCount}}",
+        "bestRating": "10",
+        "worstRating": "1"
+      }
+    }
+  },
+  "homepage_schema": {
+    "organization": {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "BirdNest",
+      "alternateName": "BirdNest Life",
+      "url": "https://birdnestlife.com",
+      "logo": "https://birdnestlife.com/logo.png",
+      "description": "Egypt's leading short-term rental and co-living platform offering curated boutique hotels, furnished apartments, and chalets in Cairo and the North Coast Sahel.",
+      "email": "Hello@birdnestlife.com",
+      "foundingDate": "2020",
+      "founders": [
+        {"@type": "Person", "name": "Mostafa El-Nahawy"},
+        {"@type": "Person", "name": "Ahmed Fadda"}
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cairo",
+        "addressCountry": "EG"
+      },
+      "sameAs": [
+        "https://www.instagram.com/birdnest.life/",
+        "https://www.facebook.com/Birdnestlifee/",
+        "https://www.linkedin.com/company/bird-nest",
+        "https://play.google.com/store/apps/details?id=com.birdnestlife.customerapp",
+        "https://apps.apple.com/us/app/bird-nest-life/id1604064900"
+      ]
+    },
+    "website": {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "BirdNest",
+      "url": "https://birdnestlife.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://birdnestlife.com/listing?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  },
+  "breadcrumb_schema": {
+    "unit_page_example": {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://birdnestlife.com"},
+        {"@type": "ListItem", "position": 2, "name": "Sahel", "item": "https://birdnestlife.com/area/sahel"},
+        {"@type": "ListItem", "position": 3, "name": "Marassi", "item": "https://birdnestlife.com/area/marassi"},
+        {"@type": "ListItem", "position": 4, "name": "2BR Chalet at Marassi Marina Residence"}
+      ]
+    }
+  }
+}
